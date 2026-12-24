@@ -1,0 +1,307 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+
+[manifest]
+version = "0.1.0"
+
+[publish]
+repository = "MnB-Community/Classic-UI"
+asset = "Classic-UI.zip"
+summary = "The menus of Mud and Blood 1.0 in the look of 0.5.3b, with the best of 1.0's pages kept."
+image = "images/main-menu.jpg"
+
+# The mod's own files. classic_ui.lua loads the others.
+
+[[patches]]
+[patches.module]
+id = "classic_ui:kit"
+group = "Files"
+source = "lua/kit.lua"
+name = "includes/classic_ui_kit"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:modes"
+group = "Files"
+source = "lua/modes.lua"
+name = "includes/classic_ui_modes"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:headquarters"
+group = "Files"
+source = "lua/headquarters.lua"
+name = "includes/classic_ui_headquarters"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:mods"
+group = "Files"
+source = "lua/mods.lua"
+name = "includes/classic_ui_mods"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:aftermath"
+group = "Files"
+source = "lua/aftermath.lua"
+name = "includes/classic_ui_aftermath"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:true_classic"
+group = "Files"
+source = "lua/true_classic.lua"
+name = "includes/classic_ui_true_classic"
+before = "main.lua"
+
+[[patches]]
+[patches.module]
+id = "classic_ui:trench"
+group = "Files"
+source = "lua/trench.lua"
+name = "includes/classic_ui_trench"
+before = "main.lua"
+
+# At the end of main.lua every function of the game is there, and love.load has not run yet.
+[[patches]]
+[patches.copy]
+id = "classic_ui:start"
+name = "Loads the pages"
+group = "Files"
+target = "main.lua"
+position = "append"
+payload = """
+
+do
+  local kit = require 'includes/classic_ui_kit'
+  kit.dir = [[{{qm_hack:patch_dir}}]]
+  require 'includes/classic_ui_modes'
+  require 'includes/classic_ui_headquarters'
+  require 'includes/classic_ui_mods'
+  require 'includes/classic_ui_aftermath'
+  require 'includes/classic_ui_trench'
+  require 'includes/classic_ui_true_classic'
+end
+"""
+
+# The game's pages keep some of their tables and functions to themselves. Each patch below hands
+# out the ones this mod's page needs, at the end of that page's file, and changes nothing there.
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:menuChrome"
+name = "What the page needs from menuChrome.lua"
+group = "The game's pages"
+target = "includes/menuChrome.lua"
+pattern = 'return Chrome'
+position = "before"
+payload = '''
+Chrome.classic_ui = { garland = garland }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:mainMenu"
+name = "What the page needs from mainMenu.lua"
+group = "The game's pages"
+target = "includes/mainMenu.lua"
+pattern = 'return Menu'
+position = "before"
+payload = '''
+Menu.classic_ui = { tools = tools, modes = modes, footer = footer, store = store, quit = quit, acknowledge = acknowledge,
+  hover = function() return hover end, sounds = function() return sounds end,
+  warning = function() return warning and love.timer.getTime() < hideAt and warning or nil end }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:squadMenu"
+name = "What the page needs from squadMenu.lua"
+group = "The game's pages"
+target = "includes/squadMenu.lua"
+pattern = 'return Squad'
+position = "before"
+payload = '''
+Squad.classic_ui = { roles = roles, draft = function() return draft end }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:optionsMenu"
+name = "What the page needs from optionsMenu.lua"
+group = "The game's pages"
+target = "includes/optionsMenu.lua"
+pattern = 'return OptionsMenu'
+position = "before"
+payload = '''
+OptionsMenu.classic_ui = { groups = groups, fieldGroups = fieldGroups, locked = locked }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:pauseMenu"
+name = "What the page needs from pauseMenu.lua"
+group = "The game's pages"
+target = "includes/pauseMenu.lua"
+pattern = 'return Pause'
+position = "before"
+payload = '''
+Pause.classic_ui = { mode = mode, state = function() return original, notice, controls, confirmTraining end }'''
+times = 1
+
+# True Classic's Trench battle: without 1.0's score words and coin goals over the map.
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trench_score"
+name = "Trench battle: score and coin goals can be hidden"
+group = "The game's pages"
+target = "includes/mnb2.lua"
+pattern = '''
+      love.graphics.draw(ironCross, x+405, y+15, 0, 0.7, 0.7, ironCross:getWidth()/2, ironCross:getHeight()/2)
+      love.graphics.draw(rarity3, x+875, y+15, 0, 0.7, 0.7, rarity3:getWidth()/2, rarity3:getHeight()/2)
+      setPrintWithColor(string.format(trenchGermanScoreTxt, misses), {255,255,255,255}, x+165, y+5, 220, "right")
+      setPrintWithColor(string.format(trenchAlliedScoreTxt, player.trenchTouchDown), {255,255,255,255}, x+895, y+5, 220, "left")
+      drawTrenchPay(x+113,y+4)
+'''
+position = "at"
+apply_as = "edits"
+match_indent = true
+payload = '''
+local classic_ui = package.loaded["includes/classic_ui_kit"]
+local old_look = classic_ui and classic_ui.old("trench_battle")
+if not old_look then
+love.graphics.draw(ironCross, x+405, y+15, 0, 0.7, 0.7, ironCross:getWidth()/2, ironCross:getHeight()/2)
+love.graphics.draw(rarity3, x+875, y+15, 0, 0.7, 0.7, rarity3:getWidth()/2, rarity3:getHeight()/2)
+setPrintWithColor(string.format(trenchGermanScoreTxt, misses), {255,255,255,255}, x+165, y+5, 220, "right")
+setPrintWithColor(string.format(trenchAlliedScoreTxt, player.trenchTouchDown), {255,255,255,255}, x+895, y+5, 220, "left")
+end
+if not old_look or classic_ui.on("tc_trench_goals") then
+drawTrenchPay(x+113,y+4)
+end
+'''
+times = 1
+
+# True Classic's pause: the battlefield behind the keyboard map is red too.
+[[patches]]
+[patches.pattern]
+id = "classic_ui:keyboard_map"
+name = "Keyboard map: red behind it, with True Classic's pause"
+group = "The game's pages"
+target = "includes/drawFiles.lua"
+pattern = 'if pause==1 and keyBoardShow==1 then'
+position = "after"
+payload = '''
+local classic_ui = package.loaded["includes/classic_ui_kit"]
+if classic_ui and classic_ui.old("pause") then
+  love.graphics.setColor(1, 1, 1, 150 / 255)
+  love.graphics.draw(redScreen, player.screenx, player.screeny)
+  love.graphics.setColor(1, 1, 1, 1)
+end
+'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:classicMenu"
+name = "What the page needs from classicMenu.lua"
+group = "The game's pages"
+target = "includes/classicMenu.lua"
+pattern = 'return Menu'
+position = "before"
+payload = '''
+Menu.classic_ui = { events = events, modes = modes }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:recordsUI"
+name = "What the page needs from recordsUI.lua"
+group = "The game's pages"
+target = "includes/recordsUI.lua"
+pattern = 'return UI'
+position = "before"
+payload = '''
+UI.classic_ui = { goBack = goBack, selectTab = selectTab, debriefButton = debriefButton, kinds = kinds, units = chartUnits,
+  names = unitNames, fmt = fmt }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:modeArt"
+name = "What the page needs from modeArt.lua"
+group = "The game's pages"
+target = "includes/modeArt.lua"
+pattern = 'return ModeArt'
+position = "before"
+payload = '''
+ModeArt.classic_ui = { training = training, war = war }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trenchMenu"
+name = "What the page needs from trenchMenu.lua"
+group = "The game's pages"
+target = "includes/trenchMenu.lua"
+pattern = 'return Menu'
+position = "before"
+payload = '''
+Menu.classic_ui = { go = go, back = back, locked = locked, canAbandon = canAbandon, resultPending = resultPending,
+  abandonCostsCard = abandonCostsCard, ownsMenu = ownsMenu }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trenchLoadout"
+name = "What the page needs from trenchLoadout.lua"
+group = "The game's pages"
+target = "includes/trenchLoadout.lua"
+pattern = 'return Editor'
+position = "before"
+payload = '''
+Editor.classic_ui = { unlocked = unlocked, pages = pages, slot = slot, turn = function(n) page = n end,
+  spread = function(n, column) local was = page page = n local place = spread(column) page = was return place end,
+  state = function() return { book = book, page = page, order = order, selected = selected, pressed = pressed, pending = pending } end }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trenchSupply"
+name = "What the page needs from trenchSupply.lua"
+group = "The game's pages"
+target = "includes/trenchSupply.lua"
+pattern = 'return Supply'
+position = "before"
+payload = '''
+Supply.classic_ui = { locked = locked, finished = finished, wrapper = wrapper, unpackCards = unpackCards,
+  state = function() return trade, pending, reveal, prices end }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trenchPayout"
+name = "What the page needs from trenchPayout.lua"
+group = "The game's pages"
+target = "includes/trenchPayout.lua"
+pattern = 'return Payout'
+position = "before"
+payload = '''
+Payout.classic_ui = { place = function(x, y) tx, ty = x, y end }'''
+times = 1
+
+[[patches]]
+[patches.pattern]
+id = "classic_ui:trenchDebrief"
+name = "What the page needs from trenchDebrief.lua"
+group = "The game's pages"
+target = "includes/trenchDebrief.lua"
+pattern = 'return Debrief'
+position = "before"
+payload = '''
+Debrief.classic_ui = { report = report, pending = pending, regularChoices = regularChoices }'''
+times = 1

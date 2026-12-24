@@ -1,0 +1,27 @@
+{
+  "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "classic_ui",
+  "name": "Classic UI",
+  "version": "0.1.0",
+  "game_version": ">=1.0",
+  "authors": [
+    "MnB Community"
+  ],
+  "description": "The menus of Mud and Blood 1.0 in the look of 0.5.3b: black, grey and red, without gradients and yellow, with the best of 1.0's pages kept. Changes how the menus look, not how the game plays.",
+  "category": "UI",
+  "min_qm": "3.2.0",
+  "qm_features": [
+    "config_submenus",
+    "debrief_lines",
+    "ui"
+  ],
+  "tags": [
+    "Interface",
+    "Menu",
+    "Community"
+  ],
+  "update_keys": [
+    "GitHub:MnB-Community/Classic-UI#Classic-UI.zip"
+  ]
+}

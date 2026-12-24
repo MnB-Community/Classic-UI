@@ -1,0 +1,278 @@
+name = "Classic UI"
+
+[[options]]
+id = "red_photos"
+label = "Red Photos"
+type = "checkbox"
+default = false
+description = "The main menu's photos are red, and turn bright grey under the mouse. Off: plain photos, and the frame under the mouse turns red."
+
+[[options]]
+id = "paper_orders"
+label = "Orders on Paper"
+type = "checkbox"
+default = false
+description = "The Campaign's and Mazocore's orders are typed on a sheet of paper. Off: black letters on grey, as in 0.5.3b."
+
+# ---- True Classic: 0.5.3b's own pages -------------------------------------------------------------
+
+[[options]]
+id = "tc"
+label = "True Classic"
+type = "submenu"
+description = "0.5.3b's own pages, as they were, in place of this mod's. All of them, or only the ones you pick."
+
+[[options]]
+id = "true_classic"
+label = "True Classic"
+type = "checkbox"
+default = false
+submenu = "tc"
+description = "Every page and piece ticked under Menu Pages, After a Battle and In Battle looks as it did in 0.5.3b."
+
+[[options]]
+id = "tc_hover"
+label = "Plain Hover Text"
+type = "checkbox"
+default = true
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "One line of small text beside the mouse, as in 0.5.3b. Off: this mod's boxes, which say more."
+
+[[options]]
+id = "tc_sounds"
+label = "Old Menu Sounds"
+type = "checkbox"
+default = true
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "Buttons click like a rifle being handled, and nothing sounds under the mouse. Off: 1.0's sounds."
+
+[[options]]
+id = "tc_extras"
+label = "Links to 1.0's Pages"
+type = "checkbox"
+default = true
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "A word at the foot of a page for what 0.5.3b did not have: Classic Stats, and choosing an ability from the briefing. Mazocore, Trench and Mods always stay on the main menu."
+
+[[options]]
+id = "tc_menus"
+label = "Menu Pages"
+type = "submenu"
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "Which pages of the menu are 0.5.3b's."
+
+[[options]]
+id = "tc_after"
+label = "After a Battle"
+type = "submenu"
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "Which reports are 0.5.3b's, and the Memorial."
+
+[[options]]
+id = "tc_battle"
+label = "In Battle"
+type = "submenu"
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "The landing's title and the Trench battle."
+
+[[options]]
+id = "tc_all"
+label = "Every Page"
+type = "button"
+button_text = "All / None"
+on_click = "ClassicUI.all_pages"
+submenu = "tc"
+show_if = { id = "true_classic", value = true }
+description = "Ticks every page and piece. If all are ticked, unticks them, to pick a few by hand."
+
+[[options]]
+id = "tc_main"
+label = "Main Menu"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "Red photos, the Community box with its links, and the warning on the first visit. Mazocore, Trench and Mods are words at the foot."
+
+[[options]]
+id = "tc_main_light"
+label = "Light Up under the Mouse"
+type = "checkbox"
+default = false
+submenu = "tc_menus"
+show_if = { id = "tc_main", value = true }
+description = "For the main menu: the photo under the mouse loses its red. 0.5.3b did not do this."
+
+[[options]]
+id = "tc_career"
+label = "Career"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "The Career Panel: six ribbons to a row, green lines for experience, and a grade's text in place of the abilities."
+
+[[options]]
+id = "tc_ability"
+label = "Ability Cards"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "Choosing a command ability after a promotion."
+
+[[options]]
+id = "tc_squad"
+label = "Squad"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "The Squad Panel: six faces, the stats as a list, and pages for the weapon and the specialty."
+
+[[options]]
+id = "tc_briefing"
+label = "Briefing"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "The Campaign's briefing: Brief, Intel in red, and red battle conditions that explain themselves in Intel's place."
+
+[[options]]
+id = "tc_classic"
+label = "Classic"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "Select a deployment option: the special event and eight modes, Trench among them."
+
+[[options]]
+id = "tc_options"
+label = "Options"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "Options and Advanced Options, from the menu and in battle."
+
+[[options]]
+id = "tc_pause"
+label = "Pause"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "The big word over a red battlefield."
+
+[[options]]
+id = "tc_difficulty"
+label = "Training Panel"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "Training or War."
+
+[[options]]
+id = "tc_reset"
+label = "Reset Profiles"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "0.5.3b's three bars. This mod's question before a reset stays."
+
+[[options]]
+id = "tc_credits"
+label = "Credits"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "The names as 0.5.3b lists them."
+
+[[options]]
+id = "tc_startup"
+label = "Start-up"
+type = "checkbox"
+default = true
+submenu = "tc_menus"
+description = "URB's crest fades in without the jingle. From the next start of the game."
+
+[[options]]
+id = "tc_won"
+label = "Mission Successful"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "The report of a battle won."
+
+[[options]]
+id = "tc_lost"
+label = "Squad Lost"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "Two words and a tip on black."
+
+[[options]]
+id = "tc_classic_debrief"
+label = "Classic Debrief"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "The report of a Classic battle."
+
+[[options]]
+id = "tc_trench_debrief"
+label = "Trench Debrief"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "Trench Warfare: both commanders over the ruins, and the units to pick from as icons."
+
+[[options]]
+id = "tc_memorial"
+label = "Memorial"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "The field from edge to edge. Letters home keep this mod's look."
+
+[[options]]
+id = "tc_war"
+label = "End of the War"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "The war won, and the war lost."
+
+[[options]]
+id = "tc_demo"
+label = "End of the Demo"
+type = "checkbox"
+default = true
+submenu = "tc_after"
+description = "Only the demo has this page."
+
+[[options]]
+id = "tc_landing"
+label = "Landing Title"
+type = "checkbox"
+default = true
+submenu = "tc_battle"
+description = "June 6, 1944 in white on black before the landing, and 0.5.3b's welcome."
+
+[[options]]
+id = "tc_trench_battle"
+label = "Trench Battle"
+type = "checkbox"
+default = true
+submenu = "tc_battle"
+description = "Your units are round icons without slots and TP, and 1.0's score words are gone. The crosses and stars at the sides still count who got through."
+
+[[options]]
+id = "tc_trench_goals"
+label = "Keep the Coin Goals"
+type = "checkbox"
+default = false
+submenu = "tc_battle"
+show_if = { id = "tc_trench_battle", value = true }
+description = "For the Trench battle: 1.0's boxes with pending coins, Small Force and Low Losses stay on the screen."
