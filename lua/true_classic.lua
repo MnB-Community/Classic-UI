@@ -169,6 +169,11 @@ classic('main', schedule, function()
   end
   if player.bloop == 1 and lazarus == 1 then foot('GET THE FULL VERSION HERE!', 50, 'left', PALE, 'menu_buy', mouseOverBuy)
   else foot('Quit', 50, 'left', PALE, 'pause_yes', 'Quit the game') end
+  local at = 150
+  for _, b in ipairs(K.added()) do
+    foot(b.label, at, 'left', PALE, nil, nil, { run = b.run })
+    at = at + bigFont:getWidth(b.label) + 30
+  end
   -- What 0.5.3b did not have, as words beside Quit.
   local x = 1170
   for _, t in ipairs({ { 'Mods', 'menu_mods', 'settings, keys and pages of your mods' }, { 'Trench', 'menu_trench', K.flat(mouseOverTrench) }, { 'Mazocore', 'menu_mazocore', 'one squad, one 400 mile map' } }) do

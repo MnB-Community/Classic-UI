@@ -3,7 +3,7 @@
   "schema_version": 1,
   "id": "classic_ui",
   "name": "Classic UI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "game_version": ">=1.0",
   "authors": [
     "MnB Community"

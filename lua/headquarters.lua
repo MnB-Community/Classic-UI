@@ -71,6 +71,43 @@ local function promotion()
   g.printf(name or '', 460, 400, 360, 'center')
 end
 
+--- The buttons other mods add to the main menu, by making and drawing them after the game's. This page
+--- stands in for the game's, so theirs are asked for alone, and become words here.
+local game_draw, game_buttons, alone, told = MainMenu.draw, MainMenu.buttons, false, false
+function MainMenu.draw(...) if not alone then return game_draw(...) end end
+function MainMenu.buttons(...) if not alone then return game_buttons(...) end end
+local function only_theirs(f)
+  alone = true
+  local ok, err = pcall(f)
+  alone = false
+  if not ok and not told then told = true print('[Classic UI] what a mod adds to the main menu failed: ' .. tostring(err)) end
+end
+--- A click on the word: the button a mod made at that place, now or when it was the game's turn.
+local function press(x, y)
+  local made, new, was = {}, Button.new, buttons
+  buttons = {}
+  Button.new = function(...) made[#made + 1] = new(...) return made[#made] end
+  only_theirs(function() MainMenu.buttons(0) end)
+  Button.new, buttons = new, was
+  for i = #was, 1, -1 do made[#made + 1] = was[i] end
+  for _, b in ipairs(made) do
+    if x > b.X and x < b.X + b.width and y > b.Y and y < b.Y + b.height then return MainMenu.activate(b.label) end
+  end
+end
+function K.added()
+  local list, draw_button = {}, UI.button
+  UI.button = function(x, y, w, h, label)
+    list[#list + 1] = { label = tostring(label), run = function() press(x + w / 2, y + h / 2) end }
+  end
+  g.push('all')
+  local depth = g.getStackDepth()
+  only_theirs(function() MainMenu.draw() end)
+  while g.getStackDepth() > depth do g.pop() end
+  g.pop()
+  UI.button = draw_button
+  return list
+end
+
 local function main()
   K.frame()
   local x = L
@@ -98,6 +135,11 @@ local function main()
     local on = focus == t.id
     if on then rect(t.x, t.y, t.w, t.h, RED) end
     plain(t.title, t.at, K.low(t.size), t.w, F(t.size), on and WHITE or WORD)
+  end
+  local x = 150
+  for _, b in ipairs(K.added()) do
+    local _, _, w = word(b.label, x, 'left', K.low(20), 20, nil, { run = b.run })
+    x = x + w + 10
   end
   plain('MNB ' .. require('includes/menuDispatch').version, 1130, K.low(16), R - 1130, F(16), { 128, 128, 128 }, 'right')
   local problem = menu.warning()

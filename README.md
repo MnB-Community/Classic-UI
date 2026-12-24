@@ -68,7 +68,7 @@ For those who want 0.5.3b back as it was: the big wordmark, the red photos, the 
 - Pages use the game's own data and buttons, so new ribbons, weapons, abilities and factions show up in them.
 - With a faction on, the briefing shows the day without a date, and letters home stay in their long form.
 - Other mods can add to these pages, replace some of them or draw their own letter home through QuarterMaster's [`QM.UI`](https://gamiseus.github.io/wiki/settings-keybinds-and-menus/#the-games-menu-pages-qmui). Of two that replace the same page, the one loaded last shows. Pages other mods make with its helpers take this mod's look.
-- A mod that changes the game's own drawing of a page without `QM.UI` won't show that change here.
+- Buttons other mods add to the main menu stand beside Quit. Other changes to the game's own drawing of a page, made without `QM.UI`, don't show here.
 - With a QuarterMaster language pack, most texts are translated. The few that are new in this mod stay in English.
 - If a page ever fails, the next mod's or the game's own takes its place and the log says why.
 

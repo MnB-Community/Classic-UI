@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Main menu: buttons other mods add show beside Quit. The co-op mod's Multiplayer button was there but could not be seen
+
 ## 0.1.0
 
 First version. Every menu page of 1.0a, in 0.5.3b's look:
