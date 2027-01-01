@@ -466,7 +466,7 @@ classic('briefing', function() return sectorTell2() end, function()
   back()
   foot(player.ui_gameStarted == 1 and 'RESUME BATTLE' or "29th LET'S GO!", 1240, 'right', RED, 'menu_go', mouseOverGo)
   if extras() and availableSkillSlot() then foot('CHOOSE ABILITY', 640, 'center', RED, 'campaignChoose', abilitySelectTxt) end
-  if player.ui_tries <= 1 then reroll(10, 'reRollBc', reRollBcTxt) end
+  if player.ui_tries <= 0 or select(2, briefingReroll(10)) then reroll(10, 'reRollBc', reRollBcTxt) end
 end)
 
 -- ---- classic -------------------------------------------------------------------------------------------

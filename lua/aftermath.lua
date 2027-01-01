@@ -136,7 +136,7 @@ local function classic_debrief()
     { 'Squad accuracy', percent(tempMnb2Hits, tempMnb2Shots) }, { 'Shots received', tempMnb2EnemyShots },
     { 'Enemy accuracy', percent(tempMnb2EnemyHits, tempMnb2EnemyShots) }, { 'Ordnance dropped', tempMnb2OrdinanceDropped }, { 'Ordnance received', tempMnb2OrdinanceRecieved },
     { 'Airstrikes called', tempMnb2AirDropped }, { 'Airstrikes received', tempMnb2AirRecieved }, { 'Medic heals', tempMnb2Stiches }, { 'Medic saves', tempMnb2Saves },
-    { 'Cover saves', tempMnb2Cover }, { 'Fires ignited', tempMnb2Fire }, { 'Enemies burned', player.mnb2BBQ }, { 'Vehicles deployed', tempMnb2VehDeployed },
+    { 'Cover saves', tempMnb2Cover }, { 'Fires ignited', tempMnb2Fire }, { 'Enemies burned', tempMnb2BBQ or player.mnb2BBQ }, { 'Vehicles deployed', tempMnb2VehDeployed },
     { 'Longest vehicle stay', clock(tempMnb2VehMaxStay or 0) }, { 'Buildings made', tempMnb2Build }, { 'Buildings lost', tempMnb2BuildDestroyed }, { 'Games played', temptotalMNB2Game },
     { 'Waves, all games', tempMnb2VCWaves }, { 'Deployed, all games', tempMnb2VCDeploys } }
   local cw = (R - sx - 80) / 3
@@ -529,14 +529,14 @@ K.page('reset', function() K.reset_question(reset_page) end, { key = function(ke
   if asking and key == 'escape' then asking = nil return true end
 end })
 -- The memorial's rows stand closer than the game's, so a click there is told to the game at the place
--- it has for it. Outside the field a click is only for the buttons there.
+-- it has for it. A button (a grave, BACK) is clicked where it is; outside the field nothing else is.
 local function planting(x, y)
-  if y >= 77 and y <= 656 then return there(x, y) end
+  if y >= 77 and y <= 656 and not QM.UI.at(x, y) then return there(x, y) end
 end
 K.page('memorial', function()
   if not CampaignMemorial.available(player) then return false end
   return memorial()
 end, { press = planting, release = function(x, y)
-  if y >= 77 and y <= 656 then return there(x, y) end
+  if y >= 77 and y <= 656 and not QM.UI.at(x, y) then return there(x, y) end
   if not QM.UI.at(x, y) then selecting = false return true end
 end })

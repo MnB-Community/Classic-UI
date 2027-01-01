@@ -2,6 +2,8 @@
 
 ## 0.1.1
 
+- Mud and Blood 1.0b: a click on a grave in the Memorial opens the letter again
+- Mud and Blood 1.0b: the Classic debrief shows the battle's burned enemies, and True Classic's briefing shows the reroll only when it can still be used
 - Main menu: buttons other mods add show beside Quit. The co-op mod's Multiplayer button was there but could not be seen
 
 ## 0.1.0
